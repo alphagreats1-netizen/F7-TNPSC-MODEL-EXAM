@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F7 TNPSC MODEL EXAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Tamil:ital@0;1&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #0077CC;
+    --deep: #0A3A6E;
+    --navy: #0B4080;
+    --card: #0D4A94;
+    --gold: #00D4FF;
+    --green: #00E5A0;
+    --red: #FF5C7A;
+    --sky: #7DD6FF;
+    --muted: #A8D4F5;
+    --text: #EAF6FF;
+    --border: rgba(255,255,255,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Rajdhani', 'Tiro Tamil', sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND GRID ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #083272 0%, #0B4080 100%);
+    border-bottom: 2px solid #00B8E0;
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 30px rgba(0,180,220,0.25);
+  }
+  .header-inner {
+    max-width: 1200px; margin: auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 20px;
+  }
+  .logo-area { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, #0077AA, #00C4EE);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 18px; color: #fff;
+    box-shadow: 0 0 20px rgba(0,180,230,0.5);
+  }
+  .logo-text { line-height: 1.1; }
+  .logo-text h1 { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+  .logo-text p { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .header-info { display: flex; gap: 24px; }
+  .info-chip {
+    text-align: center;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+  }
+  .info-chip .val { font-size: 16px; font-weight: 700; color: var(--gold); }
+  .info-chip .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── PAGES ── */
+  .page { display: none; position: relative; z-index: 1; }
+  .page.active { display: block; }
+
+  /* ── LANDING PAGE ── */
+  .landing {
+    max-width: 540px; margin: 40px auto; padding: 0 20px;
+  }
+  .exam-banner {
+    background: linear-gradient(135deg, #083272, #0D4A94);
+    border: 1px solid rgba(255,107,0,0.3);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative; overflow: hidden;
+  }
+  .exam-banner::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #0077AA, #00D4FF, #0077AA);
+  }
+  .exam-banner h2 { font-size: 28px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .exam-banner p { font-size: 15px; color: var(--muted); margin-bottom: 20px; font-family: 'Tiro Tamil', serif; }
+  .stats-row {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px;
+  }
+  .stat-pill {
+    background: rgba(0,180,230,0.1);
+    border: 1px solid rgba(0,180,230,0.35);
+    border-radius: 20px; padding: 6px 16px;
+    font-size: 13px; font-weight: 600; color: #00C4EE;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .stat-pill .icon { font-size: 16px; }
+
+  .reg-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .reg-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: var(--text); }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 12px; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--muted); margin-bottom: 6px;
+  }
+  .form-group input {
+    width: 100%;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'Rajdhani', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus { border-color: #00B8E0; }
+  .form-group input::placeholder { color: var(--muted); }
+
+  .fee-box {
+    background: linear-gradient(135deg, rgba(0,170,220,0.1), rgba(0,212,255,0.1));
+    border: 1px solid rgba(0,170,220,0.3);
+    border-radius: 10px; padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .fee-box .fee-label { font-size: 14px; color: var(--muted); }
+  .fee-box .fee-amount { font-size: 24px; font-weight: 700; color: var(--gold); }
+  .fee-box .fee-rupee { font-size: 14px; }
+
+  .pay-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #0088BB, #00C4EE);
+    border: none; border-radius: 10px;
+    padding: 15px;
+    font-size: 16px; font-weight: 700;
+    color: #fff; cursor: pointer;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(0,170,220,0.35);
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(0,190,240,0.5); }
+  .pay-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .secure-note { text-align: center; margin-top: 12px; font-size: 11px; color: var(--muted); }
+
+  /* ── EXAM PAGE ── */
+  .exam-layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0; min-height: calc(100vh - 74px);
+  }
+
+  .question-area {
+    padding: 24px; border-right: 1px solid var(--border);
+  }
+
+  .q-progress-bar {
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; margin-bottom: 20px; overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0088BB, #00D4FF);
+    border-radius: 2px; transition: width 0.3s;
+  }
+
+  .q-header {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 16px;
+  }
+  .q-number {
+    font-size: 13px; font-weight: 600;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 1px;
+  }
+  .q-marks {
+    background: rgba(0,180,255,0.1);
+    border: 1px solid rgba(0,180,255,0.3);
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 12px; color: var(--sky);
+  }
+
+  .q-text {
+    font-size: 17px; line-height: 1.7;
+    color: var(--text); margin-bottom: 28px;
+    font-family: 'Tiro Tamil', 'Rajdhani', serif;
+  }
+
+  .options-list { display: flex; flex-direction: column; gap: 12px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px;
+    cursor: pointer; transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .option-item:hover {
+    background: rgba(0,180,255,0.07);
+    border-color: rgba(0,180,255,0.3);
+  }
+  .option-item.selected {
+    background: rgba(0,170,220,0.13);
+    border-color: #00B8E0;
+  }
+  .option-item.selected .opt-letter {
+    background: var(--saffron); color: #fff;
+  }
+  .opt-letter {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+    color: var(--muted); transition: all 0.2s;
+  }
+  .opt-text {
+    font-size: 15px; line-height: 1.5;
+    color: var(--text); padding-top: 2px;
+    font-family: 'Tiro Tamil', 'Rajdhani', serif;
+  }
+
+  .q-nav {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: 28px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 22px;
+    color: var(--text); cursor: pointer;
+    font-size: 14px; font-weight: 600;
+    font-family: 'Rajdhani', sans-serif;
+    transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.2); }
+  .nav-btn.primary {
+    background: linear-gradient(135deg, #0088BB, #00C4EE);
+    border-color: transparent; color: #fff;
+  }
+  .nav-btn.primary:hover { box-shadow: 0 4px 15px rgba(255,107,0,0.4); }
+
+  .submit-btn {
+    background: linear-gradient(135deg, #00C851, #00A846);
+    border: none; border-radius: 8px; padding: 10px 22px;
+    color: #fff; cursor: pointer;
+    font-size: 14px; font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0,200,81,0.3);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { padding: 16px; background: rgba(0,0,0,0.1); }
+
+  .timer-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+    text-align: center; margin-bottom: 14px;
+  }
+  .timer-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .timer-display.warning { color: var(--saffron); animation: blink 1s infinite; }
+  .timer-display.danger { color: var(--red); animation: blink 0.5s infinite; }
+  @keyframes blink { 50% { opacity: 0.5; } }
+
+  .summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+    margin-bottom: 14px;
+  }
+  .summary-card h4 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .summary-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sum-stat {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 8px; text-align: center;
+  }
+  .sum-stat .n { font-size: 20px; font-weight: 700; }
+  .sum-stat .l { font-size: 10px; color: var(--muted); }
+  .sum-stat.answered .n { color: var(--green); }
+  .sum-stat.unanswered .n { color: var(--muted); }
+  .sum-stat.visited .n { color: var(--sky); }
+  .sum-stat.marked .n { color: var(--gold); }
+
+  .qgrid-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+    margin-bottom: 14px;
+  }
+  .qgrid-card h4 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .q-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+    max-height: 280px; overflow-y: auto;
+  }
+  .q-grid::-webkit-scrollbar { width: 3px; }
+  .q-grid::-webkit-scrollbar-track { background: transparent; }
+  .q-grid::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .qbtn {
+    width: 28px; height: 28px;
+    border-radius: 4px; border: none; cursor: pointer;
+    font-size: 10px; font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.15s;
+    background: rgba(255,255,255,0.12); color: var(--text);
+  }
+  .qbtn:hover { transform: scale(1.15); }
+  .qbtn.current { border: 2px solid var(--saffron); color: var(--saffron); background: rgba(255,107,0,0.1); }
+  .qbtn.answered { background: var(--green); color: #fff; }
+  .qbtn.marked { background: #00AADD; color: #fff; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .leg-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* ── RESULT PAGE ── */
+  .result-page { max-width: 700px; margin: 40px auto; padding: 0 20px; }
+  .result-header {
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px;
+    margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .result-header::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #00E5A0, #00D4FF, #0099CC);
+  }
+  .result-trophy { font-size: 56px; margin-bottom: 8px; }
+  .result-name { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .result-score {
+    font-size: 56px; font-weight: 700;
+    background: linear-gradient(135deg, #00D4FF, #0099CC);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin: 12px 0;
+  }
+  .result-out-of { font-size: 18px; color: var(--muted); }
+  .result-pct { font-size: 28px; font-weight: 700; margin-top: 4px; }
+
+  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .result-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; text-align: center;
+  }
+  .result-stat .rs-val { font-size: 32px; font-weight: 700; }
+  .result-stat .rs-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .result-stat.correct .rs-val { color: var(--green); }
+  .result-stat.wrong .rs-val { color: var(--red); }
+  .result-stat.skip .rs-val { color: var(--muted); }
+
+  .grade-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #0077AA, #00C4EE);
+    border-radius: 20px; padding: 6px 20px;
+    font-size: 14px; font-weight: 700; color: #fff;
+    margin-top: 8px;
+  }
+
+  .retry-btn {
+    display: block; width: 100%;
+    background: linear-gradient(135deg, #0088BB, #00C4EE);
+    border: none; border-radius: 10px; padding: 15px;
+    font-size: 16px; font-weight: 700; color: #fff;
+    cursor: pointer; text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 1px; text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(0,170,220,0.35);
+    transition: all 0.2s;
+  }
+  .retry-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(0,190,240,0.5); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7); z-index: 1000;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #0B4080;
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    max-width: 420px; width: 90%; text-align: center;
+  }
+  .modal h3 { font-size: 20px; margin-bottom: 10px; }
+  .modal p { color: var(--muted); margin-bottom: 20px; font-size: 14px; }
+  .modal-btns { display: flex; gap: 12px; }
+  .modal-btn {
+    flex: 1; padding: 12px;
+    border-radius: 8px; border: none;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: 'Rajdhani', sans-serif;
+  }
+  .modal-btn.cancel { background: rgba(255,255,255,0.08); color: var(--text); }
+  .modal-btn.confirm { background: linear-gradient(135deg, var(--green), #00A846); color: #fff; }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px;
+    background: #0B4080; border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 20px;
+    font-size: 13px; color: var(--text);
+    z-index: 999; transform: translateY(80px); opacity: 0;
+    transition: all 0.3s; pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-color: var(--green); }
+  .toast.error { border-color: var(--red); }
+
+
+  /* ── MOBILE PALETTE DRAWER ── */
+  .mob-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: linear-gradient(135deg, #083272, #0B4080);
+    border-top: 2px solid #00B8E0;
+    padding: 10px 16px;
+    gap: 10px; align-items: center;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  }
+  .mob-timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; font-weight: 700; color: var(--gold);
+    flex: 1;
+  }
+  .mob-timer.warning { color: #ffaa00; animation: blink 1s infinite; }
+  .mob-timer.danger  { color: var(--red); animation: blink 0.5s infinite; }
+  .mob-palette-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px;
+    color: var(--text); font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: 'Rajdhani', sans-serif;
+    white-space: nowrap;
+  }
+  .mob-submit-btn {
+    background: linear-gradient(135deg, #00C851, #00A846);
+    border: none; border-radius: 8px; padding: 8px 14px;
+    color: #fff; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: 'Rajdhani', sans-serif;
+    white-space: nowrap;
+  }
+
+  /* Palette Drawer */
+  .palette-drawer {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+    background: #0B4080;
+    border-top: 2px solid #00B8E0;
+    border-radius: 20px 20px 0 0;
+    padding: 16px;
+    max-height: 70vh; overflow-y: auto;
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.4);
+    animation: slideUp 0.25s ease;
+  }
+  .palette-drawer.open { display: block; }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .drawer-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .drawer-header h4 { font-size: 15px; font-weight: 700; color: var(--text); }
+  .drawer-close {
+    background: rgba(255,255,255,0.15); border: none;
+    border-radius: 6px; padding: 4px 10px;
+    color: var(--text); font-size: 16px; cursor: pointer;
+  }
+  .drawer-stats {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 8px;
+    margin-bottom: 14px;
+  }
+  .drawer-stat {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 8px 4px; text-align: center;
+  }
+  .drawer-stat .dn { font-size: 18px; font-weight: 700; }
+  .drawer-stat .dl { font-size: 9px; color: var(--muted); }
+  .drawer-stat.answered .dn { color: var(--green); }
+  .drawer-stat.marked .dn { color: var(--gold); }
+  .drawer-stat.visited .dn { color: var(--sky); }
+  .drawer-q-grid {
+    display: grid; grid-template-columns: repeat(8,1fr); gap: 5px;
+  }
+
+  /* ══ RESPONSIVE BREAKPOINTS ══ */
+
+  /* Tablet (768px – 1024px) */
+  @media (max-width: 1024px) {
+    .exam-layout { grid-template-columns: 1fr 220px; }
+    .q-grid { grid-template-columns: repeat(6,1fr); }
+  }
+
+  /* Mobile (≤ 768px) */
+  @media (max-width: 768px) {
+
+    /* Header */
+    .header-inner { padding: 8px 14px; flex-wrap: wrap; gap: 6px; }
+    .logo-badge { width: 40px; height: 40px; font-size: 15px; }
+    .logo-text h1 { font-size: 15px; letter-spacing: 0.5px; }
+    .header-info { gap: 6px; }
+    .info-chip { padding: 4px 10px; }
+    .info-chip .val { font-size: 13px; }
+    .info-chip .lbl { font-size: 9px; }
+
+    /* Landing */
+    .landing { margin: 16px auto; padding: 0 14px; }
+    .exam-banner { padding: 20px 16px; }
+    .exam-banner h2 { font-size: 21px; }
+    .exam-banner p { font-size: 13px; }
+    .stat-pill { font-size: 12px; padding: 5px 12px; }
+    .reg-card { padding: 18px 16px; }
+    .form-group input { font-size: 16px; padding: 12px 14px; }
+    .pay-btn { font-size: 15px; padding: 14px; }
+
+    /* Exam layout — single column, no desktop sidebar */
+    .exam-layout { grid-template-columns: 1fr; min-height: unset; }
+    .sidebar { display: none !important; }
+    .question-area { padding: 14px 14px 100px; border-right: none; }
+
+    /* Mobile bottom bar visible */
+    .mob-bar { display: flex; }
+
+    /* Question */
+    .q-text { font-size: 15px; line-height: 1.65; margin-bottom: 18px; }
+    .opt-text { font-size: 14px; }
+    .option-item { padding: 12px 14px; gap: 10px; }
+    .opt-letter { width: 26px; height: 26px; font-size: 12px; }
+
+    /* Nav buttons */
+    .q-nav { flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 14px; }
+    .nav-btn { padding: 10px 16px; font-size: 13px; flex: 1; text-align: center; }
+    .nav-btn.primary { order: 3; }
+
+    /* Hide desktop submit — use mob bar */
+    .desk-submit { display: none; }
+
+    /* Result */
+    .result-page { margin: 16px auto; padding: 0 14px 90px; }
+    .result-header { padding: 20px 16px; }
+    .result-trophy { font-size: 40px; }
+    .result-name { font-size: 17px; }
+    .result-score { font-size: 42px; }
+    .result-pct { font-size: 20px; }
+    .result-grid { grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .result-stat { padding: 12px 6px; }
+    .result-stat .rs-val { font-size: 24px; }
+    .result-stat .rs-lbl { font-size: 10px; }
+    .retry-btn { font-size: 14px; padding: 13px; }
+
+    /* Modal */
+    .modal { padding: 20px 16px; }
+    .modal h3 { font-size: 17px; }
+  }
+
+  /* Very small phones (≤ 380px) */
+  @media (max-width: 380px) {
+    .logo-text h1 { font-size: 13px; }
+    .header-info { display: none; }
+    .exam-banner h2 { font-size: 18px; }
+    .q-text { font-size: 14px; }
+    .nav-btn { padding: 9px 10px; font-size: 12px; }
+    .result-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-badge">F7</div>
+      <div class="logo-text">
+        <h1>F7 TNPSC MODEL EXAM</h1>
+        
+      </div>
+    </div>
+    <div class="header-info">
+      <div class="info-chip"><div class="val">200</div><div class="lbl">வினாக்கள்</div></div>
+      <div class="info-chip"><div class="val">300</div><div class="lbl">மதிப்பெண்</div></div>
+      <div class="info-chip"><div class="val">3 HRS</div><div class="lbl">நேரம்</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 1: REGISTRATION ══════════ -->
+<div id="page-landing" class="page active">
+  <div class="landing">
+    <div class="exam-banner">
+      <h2>🎯 TNPSC MODEL EXAM</h2>
+      <p>உங்கள் தயார்நிலையை சோதியுங்கள் — தினமும் புதிய கேள்விகள்</p>
+      <div class="stats-row">
+        <div class="stat-pill"><span class="icon">📝</span> 200 Questions</div>
+        <div class="stat-pill"><span class="icon">⭐</span> 300 Marks</div>
+        <div class="stat-pill"><span class="icon">⏱️</span> 3 Hours</div>
+        <div class="stat-pill"><span class="icon">🔀</span> Random Q's</div>
+      </div>
+    </div>
+
+    <div class="reg-card">
+      <h3>📋 பதிவு செய்க / Register</h3>
+      <div class="form-group">
+        <label>உங்கள் பெயர் (Your Name) *</label>
+        <input type="text" id="inp-name" placeholder="பெயரை உள்ளிடுக" />
+      </div>
+      <div class="form-group">
+        <label>கைபேசி எண் (Phone Number) *</label>
+        <input type="tel" id="inp-phone" placeholder="10-digit mobile number" maxlength="10" />
+      </div>
+      <div class="fee-box">
+        <div>
+          <div class="fee-label">தேர்வு கட்டணம் / Exam Fee</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">Secure payment via Razorpay</div>
+        </div>
+        <div class="fee-amount"><span class="fee-rupee">₹</span>40</div>
+      </div>
+      <button class="pay-btn" onclick="startPayment()">
+        💳 Pay ₹40 & Start Exam
+      </button>
+      <div class="secure-note">🔒 Secured by Razorpay · UPI · Cards · Net Banking</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2: EXAM ══════════ -->
+<div id="page-exam" class="page">
+  <div class="exam-layout">
+
+    <!-- LEFT: QUESTION -->
+    <div class="question-area">
+      <div class="q-progress-bar">
+        <div class="q-progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+
+      <div class="q-header">
+        <div class="q-number">Question <span id="q-num">1</span> of 200</div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+
+      <div class="q-text" id="q-text">Loading...</div>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div class="q-nav">
+        <button class="nav-btn" onclick="prevQuestion()">← Previous</button>
+        <div style="display:flex;gap:8px;">
+          <button class="nav-btn" onclick="markQuestion()" id="mark-btn">🔖 Mark</button>
+          <button class="nav-btn" onclick="clearAnswer()" style="font-size:12px;">✕ Clear</button>
+        </div>
+        <button class="nav-btn primary" id="next-btn" onclick="nextQuestion()">Next →</button>
+      </div>
+
+      <div class="desk-submit" style="text-align:center;margin-top:16px;">
+        <button class="submit-btn" onclick="openSubmitModal()">✅ Submit Exam</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <div class="sidebar">
+      <div class="timer-card">
+        <div class="timer-label">⏱ Time Remaining</div>
+        <div class="timer-display" id="timer-display">03:00:00</div>
+      </div>
+
+      <div class="summary-card">
+        <h4>📊 Summary</h4>
+        <div class="summary-stats">
+          <div class="sum-stat answered">
+            <div class="n" id="stat-answered">0</div>
+            <div class="l">Answered</div>
+          </div>
+          <div class="sum-stat unanswered">
+            <div class="n" id="stat-unanswered">200</div>
+            <div class="l">Not Answered</div>
+          </div>
+          <div class="sum-stat visited">
+            <div class="n" id="stat-visited">1</div>
+            <div class="l">Visited</div>
+          </div>
+          <div class="sum-stat marked">
+            <div class="n" id="stat-marked">0</div>
+            <div class="l">Marked</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qgrid-card">
+        <h4>🗂 Question Palette</h4>
+        <div class="q-grid" id="q-grid"></div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div> Answered</div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div> Marked</div>
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(255,255,255,0.1)"></div> Not visited</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3: RESULT ══════════ -->
+<div id="page-result" class="page">
+  <div class="result-page">
+    <div class="result-header">
+      <div class="result-trophy" id="res-trophy">🏆</div>
+      <div class="result-name" id="res-name">Student Name</div>
+      <div class="result-score" id="res-score">0</div>
+      <div class="result-out-of">out of 300 marks</div>
+      <div class="result-pct" id="res-pct"></div>
+      <div class="grade-badge" id="res-grade">Grade A</div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-stat correct">
+        <div class="rs-val" id="rs-correct">0</div>
+        <div class="rs-lbl">✅ Correct</div>
+      </div>
+      <div class="result-stat wrong">
+        <div class="rs-val" id="rs-wrong">0</div>
+        <div class="rs-lbl">❌ Wrong</div>
+      </div>
+      <div class="result-stat skip">
+        <div class="rs-val" id="rs-skip">0</div>
+        <div class="rs-lbl">⭕ Skipped</div>
+      </div>
+    </div>
+
+    <button class="retry-btn" onclick="retryExam()">🔄 மீண்டும் தேர்வு எழுது (Free)</button>
+  </div>
+</div>
+
+<!-- SUBMIT MODAL -->
+<div class="modal-overlay" id="submit-modal">
+  <div class="modal">
+    <h3>📤 Exam Submit</h3>
+    <p id="modal-msg">சமர்ப்பிக்கவா? பதிலளிக்காத கேள்விகளுக்கு மதிப்பெண் கிடைக்காது.</p>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeModal()">Back</button>
+      <button class="modal-btn confirm" onclick="submitExam()">Submit ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  CONFIGURATION — Replace with your keys
+// ══════════════════════════════════════════
+const RAZORPAY_KEY = 'rzp_live_SdF1lscMirnWab';
+const EXAM_FEE = 4000; // in paise (₹40)
+
+// ══════════════════════════════════════════
+//  QUESTION BANK (300 Questions — 200 randomly selected per exam)
+// ══════════════════════════════════════════
+const QUESTION_BANK = [
+// HISTORY
+{q:"இந்தியாவில் முதல் வாயு ஆற்றல் நிலையம் எங்கு அமைக்கப்பட்டது?",o:["சூரத்கால்","ஒண்டா","கொரீவரம்","நல்லூர்"],a:0},
+{q:"சிந்து வெளி நாகரிகம் எந்த ஆற்றின் கரையில் தோன்றியது?",o:["கங்கை","சிந்து","யமுனை","நர்மதை"],a:1},
+{q:"மொஹஞ்சதாரோ என்பதன் அர்த்தம் என்ன?",o:["புத்த நகர்","இறந்தோர் மேடு","புனித நகர்","சிவன் கோயில்"],a:1},
+{q:"மகாவீரர் பிறந்த இடம் எது?",o:["வைசாலி","பாட்னா","கயா","ஸ்ரவஸ்தி"],a:0},
+{q:"கௌதம புத்தர் தியானமடைந்த இடம்?",o:["ஸ்ரீனகர்","கயா","வாரணாசி","குசினகரம்"],a:1},
+{q:"அசோகர் எந்த போரில் கலந்துகொண்ட பிறகு யுத்தத்தை கைவிட்டார்?",o:["பனிபட்","கலிங்க","தெர்மோபிலே","பிளாஸி"],a:1},
+{q:"தமிழகத்தில் சங்க காலம் என்று அழைக்கப்படுவது எந்த காலத்தை?",o:["கி.மு. 300 - கி.பி. 300","கி.பி. 100 - 400","கி.மு. 500 - 100","கி.பி. 600 - 900"],a:0},
+{q:"முதல் சங்கம் எங்கு நடைபெற்றது என்று தமிழ் இலக்கியம் கூறுகிறது?",o:["மதுரை","தொல்காப்பியம்","கபாடபுரம்","கரிகால்"],a:2},
+{q:"சோழ மன்னர் கரிகால் எந்த போரில் வெற்றி பெற்றார்?",o:["வெண்ணி","தாளைவழி","முதல்பாண்டி","ஆலங்காநல்லூர்"],a:0},
+{q:"தமிழகத்தில் பல்லவ அரசை நிறுவியவர்?",o:["சிம்மவிஷ்ணு","மகேந்திரவர்மன்","நரசிம்மவர்மன்","பரமேஸ்வரவர்மன்"],a:0},
+// GEOGRAPHY
+{q:"இந்தியாவின் மிக நீளமான நதி எது?",o:["கோதாவரி","கங்கை","நர்மதை","சிந்து"],a:1},
+{q:"தமிழ்நாட்டின் மிக உயரமான மலை?",o:["ஊட்டி","கொடைக்கானல்","திருவனாமலை","அனைமலை"],a:3},
+{q:"பாக் நீரிணை எந்த இரு நாடுகளை பிரிக்கிறது?",o:["இந்தியா-பாகிஸ்தான்","இந்தியா-இலங்கை","இந்தியா-வங்கதேசம்","இந்தியா-மியான்மர்"],a:1},
+{q:"இந்தியாவின் தென்கோடி எது?",o:["கன்னியாகுமரி","திருவனந்தபுரம்","இந்திரா பாயிண்ட்","ராமேஸ்வரம்"],a:2},
+{q:"தமிழ்நாட்டின் மிக நீளமான நதி?",o:["காவேரி","வைகை","பவானி","தாமிரபரணி"],a:0},
+{q:"இந்தியாவின் மிக பெரிய மாநிலம் (பரப்பளவில்)?",o:["உத்திரப்பிரதேசம்","ராஜஸ்தான்","மத்தியப்பிரதேசம்","மகாராஷ்டிரா"],a:1},
+{q:"தமிழ்நாட்டின் தலைநகர்?",o:["மதுரை","கோயம்புத்தூர்","சென்னை","திருச்சி"],a:2},
+{q:"இந்தியாவின் மிக நீளமான கடற்கரை மாநிலம்?",o:["தமிழ்நாடு","ஆந்திரா","கேரளா","குஜராத்"],a:3},
+{q:"வடக்கு மிக உயரமான கணவாய் எது?",o:["நாதுலா","ஜோஜிலா","சியாச்சின்","காரக்கோரம்"],a:1},
+{q:"கோதாவரி நதி எங்கு கடலில் கலக்கிறது?",o:["அரேபிய கடல்","வங்காள விரிகுடா","இந்திய கடல்","பசிபிக் பெருங்கடல்"],a:1},
+// POLITY
+{q:"இந்திய அரசியலமைப்பு எப்போது நடைமுறைக்கு வந்தது?",o:["1947 ஆகஸ்ட் 15","1950 ஜனவரி 26","1949 நவம்பர் 26","1952 ஜனவரி 24"],a:1},
+{q:"இந்திய அரசியலமைப்பின் தந்தை என்று யார் அழைக்கப்படுகிறார்?",o:["ஜவஹர்லால் நேரு","சர்தார் பட்டேல்","B.R. அம்பேத்கர்","C. ராஜகோபாலாச்சாரி"],a:2},
+{q:"இந்திய நாடாளுமன்றம் எத்தனை அவைகளைக் கொண்டது?",o:["1","2","3","4"],a:1},
+{q:"ராஜ்யசபாவின் அதிகபட்ச உறுப்பினர் எண்ணிக்கை?",o:["245","250","238","300"],a:0},
+{q:"இந்தியாவின் முதல் குடியரசுத் தலைவர் யார்?",o:["V.V. கிரி","ராஜேந்திர பிரசாத்","ஜாகீர் ஹுசைன்","S. ராதாகிருஷ்ணன்"],a:1},
+{q:"அடிப்படை உரிமைகள் இந்திய அரசியலமைப்பின் எந்த பகுதியில் உள்ளன?",o:["பகுதி I","பகுதி II","பகுதி III","பகுதி IV"],a:2},
+{q:"லோக்சபாவின் அதிகபட்ச உறுப்பினர் எண்ணிக்கை?",o:["543","545","552","550"],a:2},
+{q:"இந்திய அரசியலமைப்பின் எத்தனை அனுச்சேதங்கள் உள்ளன (2024)?",o:["395","444","448","450"],a:2},
+{q:"குடியரசுத் தலைவரை யார் தேர்ந்தெடுக்கிறார்கள்?",o:["நாடாளுமன்றம் மட்டும்","மக்கள் நேரடி வாக்கு","தேர்தல் கல்லூரி","உச்சநீதிமன்றம்"],a:2},
+{q:"உச்சநீதிமன்றத்தில் தலைமை நீதிபதியுடன் எத்தனை நீதிபதிகள் உள்ளனர்?",o:["25","30","33+1","34+1"],a:2},
+// SCIENCE
+{q:"நீரின் வேதியியல் சூத்திரம்?",o:["H2O","HO2","H2O2","H3O"],a:0},
+{q:"ஒளியின் வேகம் (தோராயமாக)?",o:["3×10⁸ m/s","3×10⁶ m/s","3×10⁷ m/s","3×10⁹ m/s"],a:0},
+{q:"மனித உடலில் மிக நீளமான எலும்பு எது?",o:["ஸ்கேபுலா","ஹ்யூமரஸ்","ஃபீமர்","திபியா"],a:2},
+{q:"உயிரியலின் தந்தை என்று யார் அழைக்கப்படுகிறார்?",o:["டார்வின்","அரிஸ்டாட்டில்","லாமார்க்","மெண்டல்"],a:1},
+{q:"சூரியனுக்கு அருகிலுள்ள கோள் எது?",o:["வீனஸ்","மெர்க்யூரி","மார்ஸ்","ஜூபிட்டர்"],a:1},
+{q:"ரத்தத்தில் ஹீமோகுளோபின் கொண்டிருக்கும் உலோகம்?",o:["தாமிரம்","துத்தநாகம்","இரும்பு","மக்னீசியம்"],a:2},
+{q:"DNA என்பதன் விரிவாக்கம்?",o:["Deoxyribose Nucleic Acid","Deoxyribonucleic Acid","Double Nucleic Acid","Dextrose Nucleic Acid"],a:1},
+{q:"மனித இதயத்தில் எத்தனை அறைகள் உள்ளன?",o:["2","3","4","5"],a:2},
+{q:"pH மதிப்பு 7-ஐ விட குறைவாக இருந்தால் அது எவ்வகை கரைசல்?",o:["காரம்","அமிலம்","நடுநிலை","தாதுவுப்பு"],a:1},
+{q:"ஒளித்தொகுப்பு செய்ய தாவரங்கள் பயன்படுத்தும் பசுமை நிறமி?",o:["கரோட்டின்","குளோரோஃபில்","ஆந்தோசயனின்","ஸாந்தோஃபில்"],a:1},
+// TAMIL LANGUAGE
+{q:"தொல்காப்பியம் எத்தனை அதிகாரங்களை கொண்டது?",o:["3","5","7","9"],a:0},
+{q:"தொல்காப்பியம் யாரால் இயற்றப்பட்டது?",o:["திருவள்ளுவர்","தொல்காப்பியர்","அகத்தியர்","கம்பர்"],a:1},
+{q:"திருக்குறளில் எத்தனை குறட்பாக்கள் உள்ளன?",o:["1000","1100","1330","1500"],a:2},
+{q:"திருக்குறளை இயற்றியவர் யார்?",o:["கம்பர்","திருவள்ளுவர்","இளங்கோவடிகள்","சிலப்பதிகார"],a:1},
+{q:"சிலப்பதிகாரம் யாரால் இயற்றப்பட்டது?",o:["கம்பர்","சீத்தலைச் சாத்தனார்","இளங்கோவடிகள்","பரணர்"],a:2},
+{q:"கம்ப ராமாயணம் எத்தனை காண்டங்களைக் கொண்டது?",o:["5","6","7","8"],a:1},
+{q:"ஐம்பெருங்காப்பியங்களில் ஒன்று எது?",o:["புறநானூறு","மணிமேகலை","நற்றிணை","கலித்தொகை"],a:1},
+{q:"அகம், புறம் என்பதில் அகம் எதனை குறிக்கிறது?",o:["யுத்தம்","காதல்","தெய்வம்","வீரம்"],a:1},
+{q:"எட்டுத்தொகை நூல்களில் ஒன்று எது?",o:["நாலடியார்","அகநானூறு","திருக்குறள்","பட்டினப்பாலை"],a:1},
+{q:"தமிழ் எழுத்துகள் மொத்தம் எத்தனை?",o:["247","216","253","230"],a:0},
+// ECONOMICS
+{q:"இந்தியாவில் ஐந்தாண்டு திட்டத்தை தொடங்கியவர் யார்?",o:["அம்பேத்கர்","நேரு","பட்டேல்","ராஜாஜி"],a:1},
+{q:"இந்தியாவில் RBI எப்போது தொடங்கப்பட்டது?",o:["1934","1935","1947","1950"],a:1},
+{q:"இந்தியாவின் மிக பெரிய வணிக வங்கி?",o:["RBI","SBI","HDFC","PNB"],a:1},
+{q:"GDP என்பதன் விரிவாக்கம்?",o:["Gross Domestic Product","General Domestic Product","Gross Development Product","Global Domestic Production"],a:0},
+{q:"இந்தியாவில் GST எப்போது அமல்படுத்தப்பட்டது?",o:["2016","2017","2018","2019"],a:1},
+// CURRENT AFFAIRS & GENERAL
+{q:"ISRO-வின் தலைமையகம் எங்கு உள்ளது?",o:["மும்பை","சென்னை","பெங்களூரு","நாசிக்"],a:2},
+{q:"UN-ன் தலைமையகம் எங்கு உள்ளது?",o:["லண்டன்","பாரிஸ்","நியூயார்க்","ஜெனீவா"],a:2},
+{q:"இந்திய தேசிய விளையாட்டு?",o:["கிரிக்கெட்","கபடி","ஹாக்கி","ஃபுட்பால்"],a:2},
+{q:"இந்தியாவின் தேசிய மரம்?",o:["ஆலமரம்","வேப்பமரம்","மாமரம்","அரசமரம்"],a:0},
+{q:"இந்தியாவின் தேசிய பறவை?",o:["மயில்","கிளி","கழுகு","குயில்"],a:0},
+{q:"இந்தியாவின் தேசிய விலங்கு?",o:["சிங்கம்","யானை","புலி","காண்டாமிருகம்"],a:2},
+{q:"சந்திராயன்-3 எப்போது வெற்றிகரமாக இறங்கியது?",o:["2023 ஆகஸ்ட் 23","2023 ஜூலை 14","2022 செப்டம்பர்","2024 மார்ச்"],a:0},
+{q:"G20 உச்சி மாநாடு 2023 எங்கு நடைபெற்றது?",o:["மும்பை","புதுதில்லி","சென்னை","கோவா"],a:1},
+{q:"2024 ஒலிம்பிக் எங்கு நடைபெற்றது?",o:["லாஸ் ஏஞ்சல்ஸ்","டோக்கியோ","பாரிஸ்","லண்டன்"],a:2},
+{q:"உலக சுகாதார நிறுவனம் (WHO) தலைமையகம்?",o:["நியூயார்க்","ஜெனீவா","லண்டன்","பாரிஸ்"],a:1},
+// MATH
+{q:"1 + 1 + 2 + 3 + 5 + 8 = ? (ஃபிபோனாச்சி தொடர்)",o:["20","19","21","18"],a:0},
+{q:"ஒரு வட்டத்தின் பரப்பு சூத்திரம்?",o:["2πr","πr²","πd","4πr²"],a:1},
+{q:"√144 = ?",o:["11","12","13","14"],a:1},
+{q:"3⁴ = ?",o:["64","81","72","96"],a:1},
+{q:"ஒரு முக்கோணத்தின் கோண கூடுதல்?",o:["180°","360°","90°","270°"],a:0},
+{q:"LCM of 12 and 18?",o:["36","24","48","72"],a:0},
+{q:"25% of 400 = ?",o:["75","100","125","150"],a:1},
+{q:"கனசதுரத்தின் பரப்பளவு சூத்திரம் (one side = a)?",o:["a²","6a²","4a²","a³"],a:1},
+{q:"1 கிலோமீட்டர் = எத்தனை மீட்டர்?",o:["100","1000","10000","10"],a:1},
+{q:"ஒரு சதுரத்தின் சுற்றளவு (பக்கம் = a)?",o:["a²","2a","4a","3a"],a:2},
+// COMPUTER
+{q:"WWW என்பதன் விரிவாக்கம்?",o:["World Wide Web","World Wire Web","Worldwide Web","World Web Wire"],a:0},
+{q:"CPU என்பதன் விரிவாக்கம்?",o:["Central Processing Unit","Computer Processing Unit","Central Program Unit","Core Processing Unit"],a:0},
+{q:"கணினியின் மூளை என்று அழைக்கப்படுவது?",o:["RAM","Motherboard","CPU","Hard Drive"],a:2},
+{q:"1 GB = எத்தனை MB?",o:["100","512","1024","2048"],a:2},
+{q:"HTML என்பதன் விரிவாக்கம்?",o:["Hyper Text Markup Language","High Text Machine Language","Hyper Tool Markup Language","Hyper Text Machine Logic"],a:0},
+// MORE HISTORY
+{q:"பிரிட்டிஷ் இந்தியாவின் கடைசி வைசிராய் யார்?",o:["வேவல்","மவுண்ட்பேட்டன்","லின்லித்கோ","விக்டோரியா"],a:1},
+{q:"ஜாலியன்வாலாபாக் படுகொலை எந்த ஆண்டில் நடந்தது?",o:["1917","1918","1919","1920"],a:2},
+{q:"சுதந்திர இந்தியாவின் முதல் பிரதமர்?",o:["சர்தார் பட்டேல்","ஜவஹர்லால் நேரு","ராஜேந்திர பிரசாத்","C. ராஜகோபாலாச்சாரி"],a:1},
+{q:"காந்தியின் தண்டி யாத்திரை எந்த ஆண்டு?",o:["1928","1929","1930","1931"],a:2},
+{q:"இந்திய தேசிய காங்கிரஸ் எப்போது நிறுவப்பட்டது?",o:["1880","1885","1890","1895"],a:1},
+{q:"சிப்பாய் கலகம் எந்த ஆண்டு நடந்தது?",o:["1855","1857","1860","1862"],a:1},
+{q:"வந்தே மாதரம் பாடலை இயற்றியவர்?",o:["ரவீந்திரநாத் தாகூர்","பங்கிம்சந்திர சட்டர்ஜி","சுபாஷ்சந்திர போஸ்","திலக்"],a:1},
+{q:"ஐ.நா. எப்போது நிறுவப்பட்டது?",o:["1944","1945","1946","1947"],a:1},
+// MORE SCIENCE
+{q:"புவியீர்ப்பு முடுக்கம் (g) ≈?",o:["8.9 m/s²","9.8 m/s²","10.8 m/s²","7.8 m/s²"],a:1},
+{q:"நியூட்டனின் முதல் இயக்க விதி எதை விளக்குகிறது?",o:["மையவிலக்கு விசை","நடுத்தர விசை","இடமாற்ற விசை","செல்லா விசை (Inertia)"],a:3},
+{q:"சூரியன் எந்த வாயுவால் ஆனது (முக்கியமாக)?",o:["ஆக்சிஜன்","ஹீலியம்","ஹைட்ரஜன்","நைட்ரஜன்"],a:2},
+{q:"நீர் எந்த வெப்பநிலையில் கொதிக்கிறது?",o:["90°C","95°C","100°C","105°C"],a:2},
+{q:"மனித உடலில் உள்ள எலும்புகளின் எண்ணிக்கை?",o:["200","206","212","220"],a:1},
+{q:"பூமியில் மொத்த தண்ணீரில் குடிநீரின் விகிதம் (தோராயமாக)?",o:["1%","3%","10%","20%"],a:1},
+{q:"ஆக்சிஜனின் அணு எண்?",o:["6","7","8","9"],a:2},
+{q:"ஒளி ஆண்டு என்பது?",o:["நேரத்தின் அலகு","தூரத்தின் அலகு","வேகத்தின் அலகு","நிறையின் அலகு"],a:1},
+// GEOGRAPHY EXTRA
+{q:"உலகின் மிக நீளமான நதி?",o:["ஆமேசான்","நைல்","மிசிசிப்பி","யாங்சி"],a:1},
+{q:"உலகின் மிக உயர்ந்த சிகரம்?",o:["K2","காஞ்சன்ஜுங்கா","எவரெஸ்ட்","மகாலு"],a:2},
+{q:"இந்தியாவில் மிகவும் மக்கள் தொகை அதிகமுள்ள மாநிலம்?",o:["மகாராஷ்டிரா","உத்திரப்பிரதேசம்","பிகார்","மத்தியப்பிரதேசம்"],a:1},
+{q:"இந்திய தீபகற்பம் சூழ்ந்திருக்கும் கடல்கள்?",o:["அரேபிய கடல் மட்டும்","வங்காள விரிகுடா மட்டும்","இரண்டும் மற்றும் இந்திய கடல்","பசிபிக் மட்டும்"],a:2},
+{q:"பூமியின் மிக நீளமான கண்டம்?",o:["ஆசியா","ஆப்பிரிக்கா","அமெரிக்கா","ஆஸ்திரேலியா"],a:0},
+// ENVIRONMENT
+{q:"ஓசோன் அடுக்கு எந்த வளிமண்டல அடுக்கில் உள்ளது?",o:["ட்ரோபோஸ்ஃபியர்","ஸ்ட்ராடோஸ்ஃபியர்","மீஸோஸ்ஃபியர்","தெர்மோஸ்ஃபியர்"],a:1},
+{q:"கார்பன் டை ஆக்சைடு சூத்திரம்?",o:["CO","CO2","C2O","CO3"],a:1},
+{q:"மரங்களிலிருந்து நாம் பெறும் ஆக்சிஜன் எந்த செயல்முறை மூலம்?",o:["சுவாசம்","ஒளித்தொகுப்பு","கலைவு","பாஷ்பீகரணம்"],a:1},
+{q:"இந்தியாவில் மிக பெரிய வனவிலங்கு சரணாலயம்?",o:["ஜிம் கார்பட்","கியர்","கன்ஹா","நாகார்ஜுனசாகர்"],a:1},
+// SPORTS
+{q:"கிரிக்கெட் விளையாட்டில் ஒவ்வொரு அணியிலும் எத்தனை வீரர்கள்?",o:["9","10","11","12"],a:2},
+{q:"2011 Cricket World Cup சாம்பியன் நாடு?",o:["ஆஸ்திரேலியா","இலங்கை","இந்தியா","பாகிஸ்தான்"],a:2},
+{q:"ஒலிம்பிக் வில் எத்தனை வட்டங்களை கொண்டது?",o:["4","5","6","7"],a:1},
+{q:"கபடி விளையாட்டு எந்த நாட்டின் தேசிய விளையாட்டு?",o:["இலங்கை","பாகிஸ்தான்","வங்கதேசம்","இந்தியா"],a:2},
+// AWARDS
+{q:"பாரத ரத்னா விருது இந்தியாவின் என்ன விருது?",o:["ராணுவ விருது","விளையாட்டு விருது","உயரிய சிவில் விருது","கலை விருது"],a:2},
+{q:"நோபல் பரிசு ஆரம்பித்த ஆண்டு?",o:["1895","1901","1905","1910"],a:1},
+{q:"இந்தியாவின் விளையாட்டு விருது?",o:["பாரத ரத்னா","அர்ஜுன விருது","கலாஷ்ரீ","வீரசக்தி"],a:1},
+// MORE POLITY
+{q:"இந்திய அரசியலமைப்பின் கடமைகள் எந்த அனுச்சேதத்தில்?",o:["அனுச்சேதம் 50A","அனுச்சேதம் 51A","அனுச்சேதம் 52","அனுச்சேதம் 48A"],a:1},
+{q:"இந்திய பாராளுமன்றம் எந்த நகரில் உள்ளது?",o:["மும்பை","கோல்கட்டா","புதுதில்லி","சென்னை"],a:2},
+{q:"தேர்தல் ஆணையம் எந்த வகை நிறுவனம்?",o:["அரசு நிறுவனம்","தன்னாட்சி நிறுவனம்","தனியார் நிறுவனம்","சட்டவிரோத நிறுவனம்"],a:1},
+{q:"இந்தியாவில் பஞ்சாயத்து ராஜ் அமைப்பு எந்த அனுச்சேதம் கீழ்?",o:["அனுச்சேதம் 73","அனுச்சேதம் 74","அனுச்சேதம் 368","அனுச்சேதம் 356"],a:0},
+// TNPSC SPECIFIC
+{q:"TNPSC என்பதன் விரிவாக்கம்?",o:["Tamil Nadu Public Service Commission","Tamil Nadu Provincial Service Commission","Tamil Nadu Police Service Commission","Tamil Nadu Permanent Service Commission"],a:0},
+{q:"TNPSC Group I தேர்வு எத்தனை படிகளை கொண்டது?",o:["1","2","3","4"],a:2},
+{q:"தமிழ்நாட்டில் மாவட்டங்களின் எண்ணிக்கை (2024)?",o:["32","36","38","40"],a:2},
+{q:"தமிழ்நாட்டின் மிக பெரிய நகரம்?",o:["மதுரை","சென்னை","கோயம்புத்தூர்","திருச்சி"],a:1},
+{q:"தமிழ்நாட்டின் ஆளுநர் யார் என்பது எந்த வருடம் மாறியது என்று பொருந்தினால்?",o:["தலைமை நீதிபதி","குடியரசுத் தலைவர்","பிரதமர்","பாராளுமன்றம்"],a:1},
+// EXTRA QUESTIONS TO REACH 250+
+{q:"ஆவர்த்தன அட்டவணையில் முதல் தனிமம் எது?",o:["ஹீலியம்","ஹைட்ரஜன்","லித்தியம்","ஆக்சிஜன்"],a:1},
+{q:"தங்கத்தின் வேதியியல் சின்னம்?",o:["Ag","Au","Fe","Cu"],a:1},
+{q:"இரும்பின் வேதியியல் சின்னம்?",o:["Fe","Ir","In","Io"],a:0},
+{q:"வெள்ளியின் வேதியியல் சின்னம்?",o:["Si","Sl","Ag","Al"],a:2},
+{q:"நீரில் அமிலத்தன்மையை காட்டும் pH மதிப்பு?",o:["7","7க்கு மேல்","7க்கு கீழ்","எந்த மதிப்பும்"],a:2},
+{q:"புவியின் மையப் பகுதி என்று அழைக்கப்படுவது?",o:["மேன்டில்","கிரஸ்ட்","கோர்","லித்தோஸ்ஃபியர்"],a:2},
+{q:"டெலிஸ்கோப்பை கண்டுபிடித்தவர்?",o:["நியூட்டன்","கலிலியோ","கோபர்னிக்கஸ்","கெப்லர்"],a:1},
+{q:"பிரமிட்கள் எந்த நாட்டில் உள்ளன?",o:["மெக்சிகோ","இந்தியா","எகிப்து","ஈரான்"],a:2},
+{q:"2023-ல் இந்தியா ஐ.நா. பாதுகாப்பு கவுன்சிலில் நிரந்தர உறுப்பினரா?",o:["ஆம்","இல்லை","அரை நிரந்தர உறுப்பினர்","சாணக்ய கூட்டணி"],a:1},
+{q:"இந்தியா கிரிக்கெட்டில் முதல் உலகக் கோப்பை வென்ற ஆண்டு?",o:["1975","1979","1983","1987"],a:2},
+{q:"ஒரு மின்கலத்தில் (Battery) என்ன ஆற்றல் சேமிக்கப்படுகிறது?",o:["இயக்க ஆற்றல்","வெப்ப ஆற்றல்","வேதி ஆற்றல்","ஒளி ஆற்றல்"],a:2},
+{q:"காந்தப்புலம் (Magnetic Field) அளவிட பயன்படும் அலகு?",o:["வோல்ட்","ஆம்பியர்","டெஸ்லா","நியூட்டன்"],a:2},
+{q:"ஒளிர்வு (Luminescence) என்பது என்ன?",o:["வெப்பத்தால் வெளிப்படும் ஒளி","வேதிவினையால் வெளிப்படும் ஒளி","ஒலியால் வெளிப்படும் ஒளி","அழுத்தத்தால் வெளிப்படும் ஒளி"],a:1},
+{q:"அலைநீளம் மற்றும் அதிர்வெண்ணின் தொடர்பு?",o:["நேரடி விகிதம்","எதிர்விகிதம்","சம மதிப்பு","தொடர்பு இல்லை"],a:1},
+{q:"இந்தியாவின் மிக பெரிய பாலைவனம்?",o:["தார் பாலைவனம்","சம்பல்","வெண்கட்","கச்"],a:0},
+{q:"கஜல் பாடகர் முகம்மது ரஃபி எந்த மாநிலத்தை சேர்ந்தவர்?",o:["பஞ்சாப்","ராஜஸ்தான்","உத்திரப்பிரதேசம்","தில்லி"],a:0},
+{q:"உலகின் மிக பெரிய ஜனநாயக நாடு?",o:["அமெரிக்கா","இந்தியா","பிரேசில்","ரஷ்யா"],a:1},
+{q:"கோல்கண்டா கோட்டை எந்த மாநிலத்தில் உள்ளது?",o:["தெலங்கானா","ஆந்திரா","கர்நாடகா","மகாராஷ்டிரா"],a:0},
+{q:"ஐ.நா.வில் அதிகாரப்பூர்வ மொழிகளின் எண்ணிக்கை?",o:["4","5","6","7"],a:2},
+{q:"இந்தியாவின் மிக நீளமான ரயில்வே பாலம் எது (2024)?",o:["ஹவ்ரா பாலம்","பொகிபில் பாலம்","பந்திபூர் பாலம்","டிப்ரு-சதியா பாலம்"],a:3},
+{q:"ஸ்மார்ட்ஃபோனில் GPS என்பதன் விரிவாக்கம்?",o:["Global Positioning System","General Positioning System","Geographic Positioning System","Global Precision System"],a:0},
+{q:"'வேர்ல்டு ஆஃப் சீக்ரட்ஸ்' நூலை எழுதியவர் யார்?",o:["J.K. Rowling","Dan Brown","Agatha Christie","Stephen King"],a:1},
+{q:"HIV/AIDS எந்த உறுப்புகளை பாதிக்கிறது?",o:["நுரையீரல்","நோய் எதிர்ப்பு மண்டலம்","இதயம்","கல்லீரல்"],a:1},
+{q:"முதல் இந்திய உப கோள் ஆர்யபட்டா எந்த ஆண்டு ஏவப்பட்டது?",o:["1972","1975","1980","1984"],a:1},
+{q:"பசுமைப்புரட்சியுடன் தொடர்புடையவர்?",o:["M.S. சுவாமிநாதன்","அம்பேத்கர்","வேர்மா","கோக்கலே"],a:0},
+{q:"'கடலோரம்' என்பது எந்த வகை நிலப்பரப்பு?",o:["மலை","பாலைவனம்","கடற்கரை","படுகை"],a:2},
+{q:"தமிழ்நாட்டில் முதல் முதல்வர் யார்?",o:["M.G. ராமச்சந்திரன்","C.N. அண்ணாதுரை","M. கருணாநிதி","K. காமராஜ்"],a:3},
+{q:"அண்ணாதுரை தமிழ்நாட்டின் எந்த முதல்வர்?",o:["முதல்","இரண்டாவது","மூன்றாவது","நான்காவது"],a:0},
+{q:"இந்திய அரசியலமைப்பில் 'சோஷலிஸ்ட்' என்ற சொல் எந்த திருத்தத்தில் சேர்க்கப்பட்டது?",o:["25-வது","42-வது","44-வது","52-வது"],a:1},
+{q:"பட்டியல் ஷெடியூல் V என்பது எதனை பற்றியது?",o:["மொழி","பழங்குடியினர் பகுதிகள்","தேர்தல்","நீதிமன்றம்"],a:1},
+{q:"கெப்லரின் கோள் இயக்க விதிகள் எத்தனை?",o:["1","2","3","4"],a:2},
+{q:"DNA இரட்டை சுருள் கட்டமைப்பை கண்டறிந்தவர்கள்?",o:["நியூட்டன் & ஹுக்","வாட்சன் & கிரிக்","பாஸ்டர் & கோக்","ஐன்ஸ்டீன் & போர்"],a:1},
+{q:"ரம்மன் விளைவை கண்டுபிடித்தவர்?",o:["H.J. பாபா","C.V. ராமன்","S. ராமானுஜம்","ஜே.சி. போஸ்"],a:1},
+{q:"மீத்தேன் வாயுவின் வேதியியல் சூத்திரம்?",o:["CH2","CH4","C2H4","C2H6"],a:1},
+{q:"பெட்ரோல் எந்த வகை வளம்?",o:["புதுப்பிக்க முடியாத வளம்","புதுப்பிக்கக்கூடிய வளம்","மட்டுமற்ற வளம்","நிரந்தர வளம்"],a:0},
+{q:"சூரிய ஆற்றல் பயன்படுத்த உதவும் சாதனம்?",o:["விசையாழி","சோலார் பேனல்","ஒலி உருளை","கணணி"],a:1},
+{q:"நீரின் கொதிநிலை (1 atm அழுத்தத்தில்)?",o:["90°C","100°C","110°C","80°C"],a:1},
+{q:"தமிழ்நாட்டின் அரசு மரம் எது?",o:["பலா மரம்","வாழை","பனை மரம்","மாமரம்"],a:2},
+{q:"தமிழ்நாட்டின் அரசு மலர்?",o:["தாமரை","குமுதம்","கன்னாகொம்பு","ஆம்பல்"],a:0},
+{q:"தமிழ்நாட்டின் அரசு விலங்கு?",o:["சிறுத்தை","புலி","யானை","சிங்கம்"],a:1},
+{q:"உலக சூழல் நாள் எப்போது கொண்டாடப்படுகிறது?",o:["ஜூன் 5","மார்ச் 22","ஏப்ரல் 22","ஜூலை 11"],a:0},
+{q:"உலக தண்ணீர் நாள் எப்போது?",o:["மார்ச் 22","மார்ச் 21","மே 22","ஜூன் 5"],a:0},
+{q:"UNICEF எதற்காக பணியாற்றுகிறது?",o:["விவசாயம்","குழந்தை நலன்","ரயில்வே","விண்வெளி"],a:1},
+{q:"மிகப் பெரிய திரவ ஆண்டியோட்டிக் (antibiotic) பென்சிலின்னை கண்டுபிடித்தவர்?",o:["பாஸ்டர்","ஃப்ளெமிங்","கோக்","ஃபோகி"],a:1},
+{q:"X-ray கண்டுபிடித்தவர்?",o:["மேரி கியூரி","ரொண்ட்ஜென்","நியூட்டன்","ஃபாரடே"],a:1},
+{q:"இந்தியாவில் செய்யப்பட்ட முதல் அணுகுண்டு சோதனை?",o:["1964","1972","1974","1998"],a:2},
+{q:"பூமியில் மிக நீளமான மலைத்தொடர்?",o:["ஹிமாலயம்","ஆண்டீஸ்","ராக்கிஸ்","ஆல்ப்ஸ்"],a:1},
+{q:"தாஜ்மஹால் எங்கு உள்ளது?",o:["தில்லி","ஆக்ரா","ஜெய்ப்பூர்","லக்னோ"],a:1},
+{q:"தாஜ்மஹால் யாரால் கட்டப்பட்டது?",o:["அக்பர்","ஷாஜஹான்","ஔரங்கசீப்","ஹுமாயூன்"],a:1},
+{q:"பூமி சூரியனை ஒரு முறை சுற்றி வர ஆகும் காலம்?",o:["24 மணி நேரம்","30 நாட்கள்","365.25 நாட்கள்","28 நாட்கள்"],a:2},
+{q:"பூமி தன்னை தானே சுற்றிக்கொள்ள ஆகும் நேரம்?",o:["23 மணி 56 நிமிடம்","24 மணி நேரம்","25 மணி நேரம்","12 மணி நேரம்"],a:0},
+{q:"கடலின் ஆழம் அளவிட பயன்படும் கருவி?",o:["ஆல்டிமீட்டர்","பேரோமீட்டர்","எக்கோ சவுண்டர்","தெர்மாமீட்டர்"],a:2},
+{q:"100 டிகிரி செல்ஷியஸ் = எத்தனை கெல்வின்?",o:["273","373","473","173"],a:1},
+{q:"நியூக்ளியஸில் உள்ள துகள்கள்?",o:["எலக்ட்ரான், புரோட்டான்","புரோட்டான், நியூட்ரான்","எலக்ட்ரான், நியூட்ரான்","போட்டான், புரோட்டான்"],a:1},
+{q:"ரேடியோ அலைகளை கண்டுபிடித்தவர்?",o:["மார்க்கோனி","எடிசன்","டெஸ்லா","ஃபாரடே"],a:0},
+{q:"இந்தியாவின் முதல் பெண் பிரதமர்?",o:["பிரதிபா பாட்டீல்","சோனியா காந்தி","இந்திரா காந்தி","சுஷ்மா ஸ்வராஜ்"],a:2},
+{q:"இந்தியாவின் முதல் பெண் குடியரசுத் தலைவர்?",o:["ஸ்மிருதி இரானி","பிரதிபா பாட்டீல்","மீரா குமார்","சோனியா காந்தி"],a:1},
+{q:"நாடாளுமன்ற தேர்தல் எத்தனை ஆண்டுகளுக்கு ஒருமுறை நடைபெறுகிறது?",o:["3","4","5","6"],a:2},
+{q:"இந்தியாவில் வாக்களிக்கும் வயது?",o:["16","18","21","25"],a:1},
+{q:"மனித உரிமை ஆணையம் இந்தியாவில் எப்போது நிறுவப்பட்டது?",o:["1990","1993","1995","2000"],a:1},
+{q:"RTI சட்டம் எந்த ஆண்டு?",o:["2002","2003","2005","2007"],a:2},
+{q:"POSH சட்டம் எதனை பற்றியது?",o:["தொழிலாளர் உரிமை","பெண்கள் பாலியல் துன்புறுத்தல்","குழந்தை தொழிலாளர்","சிறுபான்மையினர்"],a:1},
+];
+
+// ═════════════════════════════════════════════
+//  STATE
+// ═════════════════════════════════════════════
+let examQuestions = [];
+let answers = {};     // { qIndex: optionIndex }
+let marked = new Set();
+let visited = new Set();
+let currentQ = 0;
+let timerInterval = null;
+let secondsLeft = 3 * 60 * 60;
+let studentName = '';
+let studentPhone = '';
+
+// ═════════════════════════════════════════════
+//  PAID USERS — saved after real payment only
+// ═════════════════════════════════════════════
+const PAID_KEY = 'f7_exam_paid_v3';
+
+function getPaidList() {
+  try { return JSON.parse(localStorage.getItem(PAID_KEY) || '[]'); } catch { return []; }
+}
+function markAsPaid(phone) {
+  const list = getPaidList();
+  if (!list.includes(phone)) {
+    list.push(phone);
+    localStorage.setItem(PAID_KEY, JSON.stringify(list));
+  }
+}
+function hasPaid(phone) {
+  return getPaidList().includes(phone);
+}
+
+// ═════════════════════════════════════════════
+//  PAYMENT
+// ═════════════════════════════════════════════
+function loadRazorpay(callback) {
+  if (typeof Razorpay !== 'undefined') { callback(); return; }
+  const s = document.createElement('script');
+  s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+  s.onload = callback;
+  s.onerror = function() {
+    showToast('❌ Internet இணைப்பு சரிபாருங்கள். மீண்டும் try செய்யுங்கள்.', 'error');
+    resetPayBtn(false);
+  };
+  document.head.appendChild(s);
+}
+
+function resetPayBtn(loading) {
+  const btn = document.querySelector('.pay-btn');
+  if (!btn) return;
+  btn.disabled = loading;
+  btn.textContent = loading ? '⏳ Loading...' : '💳 Pay ₹40 & Start Exam';
+}
+
+function startPayment() {
+  const name  = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  if (!name)               { showToast('பெயரை உள்ளிடுக!', 'error'); return; }
+  if (!/^\d{10}$/.test(phone)) { showToast('சரியான 10 இலக்க மொபைல் எண் உள்ளிடுக!', 'error'); return; }
+
+  studentName  = name;
+  studentPhone = phone;
+
+  // ── ஏற்கனவே பணம் கட்டியவர் → நேரடியாக exam ──
+  if (hasPaid(phone)) {
+    showToast('✅ Verified! தேர்வு தொடங்குகிறது...', 'success');
+    setTimeout(() => initExam(), 700);
+    return;
+  }
+
+  resetPayBtn(true);
+
+  loadRazorpay(function() {
+    resetPayBtn(false);
+
+    const options = {
+      key: 'rzp_live_SdF1lscMirnWab',
+      amount: 4000,
+      currency: 'INR',
+      name: 'F7 TNPSC MODEL EXAM',
+      description: 'TNPSC Model Exam Fee - Rs.40',
+      prefill: { name: name, contact: phone },
+      theme: { color: '#0099CC' },
+      retry: { enabled: true, max_count: 3 },
+      handler: function(response) {
+        markAsPaid(phone);
+        showToast('✅ Payment Successful! தேர்வு தொடங்குகிறது...', 'success');
+        setTimeout(() => initExam(), 1000);
+      },
+      modal: {
+        escape: false,
+        ondismiss: function() {
+          showToast('Payment cancelled. மீண்டும் try செய்யுங்கள்.', 'error');
+        }
+      }
+    };
+
+    try {
+      const rzp = new Razorpay(options);
+      rzp.on('payment.failed', function(resp) {
+        showToast('❌ Payment failed: ' + (resp.error.description || 'Try again'), 'error');
+      });
+      rzp.open();
+    } catch(e) {
+      showToast('❌ Payment error. மீண்டும் try செய்யுங்கள்.', 'error');
+      console.error('Razorpay error:', e);
+    }
+  });
+}
+
+
+// ═════════════════════════════════════════════
+//  EXAM INIT
+// ═════════════════════════════════════════════
+function initExam() {
+  // Shuffle and pick 200 random questions
+  const shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5);
+  examQuestions = shuffled.slice(0, Math.min(200, shuffled.length));
+
+  answers = {};
+  marked = new Set();
+  visited = new Set([0]);
+  currentQ = 0;
+  secondsLeft = 3 * 60 * 60;
+
+  showPage('page-exam');
+  buildQGrid();
+  renderQuestion();
+  startTimer();
+}
+
+function buildQGrid() {
+  const grid = document.getElementById('q-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < examQuestions.length; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'qbtn';
+    btn.textContent = i + 1;
+    btn.onclick = () => jumpTo(i);
+    btn.id = `qbtn-${i}`;
+    grid.appendChild(btn);
+  }
+}
+
+function renderQuestion() {
+  const q = examQuestions[currentQ];
+  const total = examQuestions.length;
+
+  // Progress
+  document.getElementById('progress-fill').style.width = `${((currentQ + 1) / total) * 100}%`;
+  document.getElementById('q-num').textContent = currentQ + 1;
+
+  // Question text
+  document.getElementById('q-text').textContent = `${currentQ + 1}. ${q.q}`;
+
+  // Options
+  const optList = document.getElementById('options-list');
+  optList.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.o.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option-item' + (answers[currentQ] === i ? ' selected' : '');
+    div.onclick = () => selectAnswer(i);
+    div.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-text">${opt}</div>`;
+    optList.appendChild(div);
+  });
+
+  // Next/Submit button
+  const nextBtn = document.getElementById('next-btn');
+  if (currentQ === total - 1) {
+    nextBtn.style.display = 'none';
+  } else {
+    nextBtn.style.display = 'block';
+    nextBtn.textContent = 'Next →';
+  }
+
+  // Mark button
+  const markBtn = document.getElementById('mark-btn');
+  markBtn.style.background = marked.has(currentQ) ? 'rgba(245,166,35,0.2)' : '';
+  markBtn.style.borderColor = marked.has(currentQ) ? '#00D4FF' : '';
+  markBtn.style.color = marked.has(currentQ) ? '#00D4FF' : '';
+
+  updateGridBtn(currentQ);
+  updateSummary();
+}
+
+function selectAnswer(optIndex) {
+  answers[currentQ] = optIndex;
+  visited.add(currentQ);
+  renderQuestion();
+}
+
+function clearAnswer() {
+  delete answers[currentQ];
+  renderQuestion();
+}
+
+function markQuestion() {
+  if (marked.has(currentQ)) marked.delete(currentQ);
+  else marked.add(currentQ);
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < examQuestions.length - 1) {
+    currentQ++;
+    visited.add(currentQ);
+    renderQuestion();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    visited.add(currentQ);
+    renderQuestion();
+  }
+}
+
+function jumpTo(idx) {
+  currentQ = idx;
+  visited.add(currentQ);
+  renderQuestion();
+}
+
+function updateGridBtn(idx) {
+  for (let i = 0; i < examQuestions.length; i++) {
+    const btn = document.getElementById(`qbtn-${i}`);
+    if (!btn) continue;
+    btn.className = 'qbtn';
+    if (marked.has(i)) btn.className += ' marked';
+    else if (answers[i] !== undefined) btn.className += ' answered';
+    if (i === idx) btn.className += ' current';
+  }
+}
+
+function updateSummary() {
+  const answeredCount = Object.keys(answers).length;
+  document.getElementById('stat-answered').textContent = answeredCount;
+  document.getElementById('stat-unanswered').textContent = examQuestions.length - answeredCount;
+  document.getElementById('stat-visited').textContent = visited.size;
+  document.getElementById('stat-marked').textContent = marked.size;
+  updateMobSummary();
+}
+
+// ═════════════════════════════════════════════
+//  TIMER
+// ═════════════════════════════════════════════
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(); return; }
+
+    const h = Math.floor(secondsLeft / 3600);
+    const m = Math.floor((secondsLeft % 3600) / 60);
+    const s = secondsLeft % 60;
+    const display = document.getElementById('timer-display');
+    const tStr = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    display.textContent = tStr;
+    const mobT = document.getElementById('mob-timer');
+    if (mobT) {
+      mobT.textContent = tStr;
+      mobT.className = 'mob-timer' + (secondsLeft <= 300 ? ' danger' : secondsLeft <= 900 ? ' warning' : '');
+    }
+
+    if (secondsLeft <= 300) display.className = 'timer-display danger';
+    else if (secondsLeft <= 900) display.className = 'timer-display warning';
+    else display.className = 'timer-display';
+  }, 1000);
+}
+
+// ═════════════════════════════════════════════
+//  SUBMIT
+// ═════════════════════════════════════════════
+function openSubmitModal() {
+  const answered = Object.keys(answers).length;
+  const unanswered = examQuestions.length - answered;
+  document.getElementById('modal-msg').textContent =
+    `பதிலளித்தவை: ${answered} | பதிலளிக்காதவை: ${unanswered}\n\nதேர்வை சமர்ப்பிக்கவா?`;
+  document.getElementById('submit-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('submit-modal').classList.remove('open');
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  closeModal();
+
+  let correct = 0, wrong = 0, skip = 0;
+  examQuestions.forEach((q, i) => {
+    if (answers[i] === undefined) skip++;
+    else if (answers[i] === q.a) correct++;
+    else wrong++;
+  });
+
+  // Scoring: 1.5 marks per correct (300/200 = 1.5)
+  const score = correct * 1.5;
+  const pct = ((score / 300) * 100).toFixed(1);
+
+  // Grade
+  let grade, trophy;
+  if (pct >= 85) { grade = 'Outstanding 🌟'; trophy = '🏆'; }
+  else if (pct >= 70) { grade = 'Excellent ⭐'; trophy = '🥇'; }
+  else if (pct >= 55) { grade = 'Good 👍'; trophy = '🥈'; }
+  else if (pct >= 40) { grade = 'Average'; trophy = '🥉'; }
+  else { grade = 'Needs Improvement'; trophy = '📚'; }
+
+  document.getElementById('res-trophy').textContent = trophy;
+  document.getElementById('res-name').textContent = studentName;
+  document.getElementById('res-score').textContent = score.toFixed(1);
+  document.getElementById('res-pct').textContent = `${pct}% | ${pct >= 40 ? '✅ Passed' : '❌ Failed'}`;
+  document.getElementById('res-grade').textContent = grade;
+  document.getElementById('rs-correct').textContent = correct;
+  document.getElementById('rs-wrong').textContent = wrong;
+  document.getElementById('rs-skip').textContent = skip;
+  document.getElementById('res-pct').style.color = pct >= 40 ? 'var(--green)' : 'var(--red)';
+
+  showPage('page-result');
+}
+
+function retryExam() {
+  document.getElementById('inp-name').value = studentName;
+  document.getElementById('inp-phone').value = studentPhone;
+  showPage('page-landing');
+}
+
+// ═════════════════════════════════════════════
+//  MOBILE HELPERS
+// ═════════════════════════════════════════════
+function toggleDrawer() {
+  const d = document.getElementById('palette-drawer');
+  d.classList.toggle('open');
+  if (d.classList.contains('open')) buildDrawerGrid();
+}
+
+function buildDrawerGrid() {
+  const grid = document.getElementById('drawer-q-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (let i = 0; i < examQuestions.length; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'qbtn';
+    btn.textContent = i + 1;
+    btn.style.width = '100%';
+    btn.onclick = () => { jumpTo(i); toggleDrawer(); };
+    if (marked.has(i)) btn.className += ' marked';
+    else if (answers[i] !== undefined) btn.className += ' answered';
+    if (i === currentQ) btn.className += ' current';
+    grid.appendChild(btn);
+  }
+}
+
+function updateMobSummary() {
+  const answeredCount = Object.keys(answers).length;
+  const mobA = document.getElementById('mob-answered');
+  const mobU = document.getElementById('mob-unanswered');
+  const mobM = document.getElementById('mob-marked');
+  const mobV = document.getElementById('mob-visited');
+  if (mobA) mobA.textContent = answeredCount;
+  if (mobU) mobU.textContent = examQuestions.length - answeredCount;
+  if (mobM) mobM.textContent = marked.size;
+  if (mobV) mobV.textContent = visited.size;
+}
+
+// ═════════════════════════════════════════════
+//  UTILS
+// ═════════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  const mobBar = document.getElementById('mob-bar');
+  const drawer = document.getElementById('palette-drawer');
+  if (mobBar) mobBar.style.display = id === 'page-exam' ? 'flex' : 'none';
+  if (drawer) drawer.classList.remove('open');
+}
+
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.className = 'toast', 3000);
+}
+</script>
+
+<!-- ══ MOBILE BOTTOM BAR ══ -->
+<div class="mob-bar" id="mob-bar">
+  <div>
+    <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">⏱ Time Left</div>
+    <div class="mob-timer" id="mob-timer">03:00:00</div>
+  </div>
+  <button class="mob-palette-btn" onclick="toggleDrawer()">🗂 Palette</button>
+  <button class="mob-submit-btn" onclick="openSubmitModal()">✅ Submit</button>
+</div>
+
+<!-- ══ PALETTE DRAWER (mobile) ══ -->
+<div class="palette-drawer" id="palette-drawer">
+  <div class="drawer-header">
+    <h4>🗂 Question Palette</h4>
+    <button class="drawer-close" onclick="toggleDrawer()">✕</button>
+  </div>
+  <div class="drawer-stats">
+    <div class="drawer-stat answered"><div class="dn" id="mob-answered">0</div><div class="dl">Answered</div></div>
+    <div class="drawer-stat"><div class="dn" style="color:var(--muted)" id="mob-unanswered">200</div><div class="dl">Pending</div></div>
+    <div class="drawer-stat marked"><div class="dn" id="mob-marked">0</div><div class="dl">Marked</div></div>
+    <div class="drawer-stat visited"><div class="dn" id="mob-visited">1</div><div class="dl">Visited</div></div>
+  </div>
+  <div class="drawer-q-grid" id="drawer-q-grid"></div>
+  <div class="legend" style="margin-top:12px;">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div> Answered</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#00AADD"></div> Marked</div>
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(255,255,255,0.15)"></div> Not visited</div>
+  </div>
+</div>
+</body>
+</html>
